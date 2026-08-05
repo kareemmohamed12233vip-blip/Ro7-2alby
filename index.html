@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>❤️ To Menna ❤️</title>
+<style>
+body{margin:0;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;background:linear-gradient(45deg,#ff245f,#ff8fab);font-family:Tahoma;color:#fff}
+#start{padding:18px 35px;border:none;border-radius:40px;font-size:26px}
+.card{display:none;max-width:700px;background:rgba(255,255,255,.18);padding:25px;border-radius:20px;text-align:center;backdrop-filter:blur(10px)}
+#days{font-size:20px;margin-bottom:15px}.heart{position:fixed;bottom:-30px;animation:f 6s linear forwards}
+@keyframes f{to{transform:translateY(-110vh);opacity:0}}
+</style></head><body>
+<button id="start">❤️ اضغط هنا ❤️</button>
+<div class="card" id="card">
+<div id="days"></div><h1>❤️ إلى منة ❤️</h1><p id="text" style="line-height:2;font-size:24px"></p>
+<div style="margin-top:25px;font-size:28px">I Love You Menna Forever ❤️</div>
+<audio id="song"><source src="song.mp3" type="audio/mpeg"></audio>
+</div>
+<script>
+const msg=`حياتي أحلى من يوم ما عرفتك يا منة ❤️
+
+وحقيقي مبسوط إني عرفتك وإن ربنا دخلك في حياتي.
+
+حقك عليا بسبب أي حاجة حصلت وزعلتنا من بعض.
+
+بحبك أكتر من عيوني.
+
+إنتِ منة من ربنا عليا ❤️`;
+let i=0;
+function type(){if(i<msg.length){text.innerHTML+=msg[i++];setTimeout(type,45);}}
+start.onclick=()=>{start.style.display='none';card.style.display='block';song.play().catch(()=>{});type();setInterval(()=>{let h=document.createElement('div');h.className='heart';h.innerHTML='❤️';h.style.left=Math.random()*100+'vw';h.style.fontSize=(20+Math.random()*25)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)},150);}
+const d0=new Date('2026-07-26');const diff=Math.floor((Date.now()-d0)/86400000);days.textContent='❤️ مع بعض من 26/07/2026 — '+Math.max(diff,0)+' يوم';
+</script></body></html>
